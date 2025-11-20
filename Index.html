@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kusay Tomeh | Automation & Digitalization</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030b1a; --panel: #0f1d33; --line: #12304d;
+      --primary: #0bd3ff; --accent: #4df3b2;
+      --text: #e8f5ff; --muted: #9cb6d4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Poppins', sans-serif; color: var(--text); background: var(--bg); overflow-x: hidden; scroll-behavior: smooth; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; letter-spacing: 0.5px; }
+    a { color: var(--primary); text-decoration: none; }
+    .stars, .twinkle, .shooting { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-repeat: repeat; background-size: contain; }
+    .stars { background-image:
+        radial-gradient(1.2px 1.2px at 10% 20%, rgba(255,255,255,0.6) 50%, transparent 60%),
+        radial-gradient(1.2px 1.2px at 30% 80%, rgba(77,243,178,0.5) 50%, transparent 60%),
+        radial-gradient(1.2px 1.2px at 70% 40%, rgba(11,211,255,0.6) 50%, transparent 60%),
+        radial-gradient(1.2px 1.2px at 90% 60%, rgba(255,255,255,0.4) 50%, transparent 60%);
+      animation: drift 36s linear infinite; opacity: 0.75; }
+    .twinkle { background-image:
+        radial-gradient(1.6px 1.6px at 20% 30%, rgba(255,255,255,0.6) 50%, transparent 60%),
+        radial-gradient(1.6px 1.6px at 60% 70%, rgba(11,211,255,0.5) 50%, transparent 60%),
+        radial-gradient(1.6px 1.6px at 80% 20%, rgba(77,243,178,0.6) 50%, transparent 60%),
+        radial-gradient(1.6px 1.6px at 40% 50%, rgba(255,255,255,0.5) 50%, transparent 60%);
+      animation: twinkle 5s ease-in-out infinite alternate; opacity: 0.7; }
+    .shooting::before, .shooting::after { content: ''; position: absolute; width: 160px; height: 2px;
+      background: linear-gradient(90deg, rgba(11,211,255,0.8), rgba(77,243,178,0), transparent);
+      filter: drop-shadow(0 0 8px rgba(11,211,255,0.7)); top: 18%; left: -200px; animation: shoot 6s linear infinite; }
+    .shooting::after { top: 68%; animation: shoot 8s linear infinite 2.2s; }
+    @keyframes drift { from { transform: translateY(0); } to { transform: translateY(50px); } }
+    @keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.95; } }
+    @keyframes shoot { from { transform: translateX(0) translateY(0) rotate(-10deg); } to { transform: translateX(120vw) translateY(45vh) rotate(-10deg); } }
+    header { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(10px); background: rgba(3,11,26,0.85);
+      border-bottom: 1px solid var(--line); padding: 12px 32px; display: flex; align-items: center; justify-content: space-between; }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; }
+    nav a { font-weight: 500; color: var(--text); padding: 8px 6px; position: relative; }
+    nav a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px;
+      background: linear-gradient(90deg, rgba(11,211,255,0.9), rgba(77,243,178,0.9));
+      border-radius: 4px; box-shadow: 0 0 10px rgba(11,211,255,0.6); }
+    nav a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
+      border: 1px solid var(--primary); color: var(--text); transition: all 0.2s ease; font-weight: 600;
+      background: linear-gradient(120deg, rgba(11,211,255,0.18), rgba(77,243,178,0.15));
+      box-shadow: 0 0 14px rgba(11,211,255,0.25);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(11,211,255,0.25); }
+    main { position: relative; z-index: 1; }
+    .section { padding: 90px 24px; max-width: 1200px; margin: 0 auto; }
+    .hero { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: center; padding-top: 48px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; font-size: 12px; }
+    .lead { color: var(--muted); line-height: 1.7; margin-top: 12px; }
+    .chips { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    .chip { border: 1px solid var(--line); padding: 8px 12px; border-radius: 999px; color: var(--muted); }
+    .panel { background: linear-gradient(145deg, rgba(15,29,51,0.9), rgba(10,20,38,0.9)); border: 1px solid var(--line);
+      border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04); }
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); margin-top: 24px; }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,29,51,0.8); }
+    .inline-list { display: flex; gap: 10px; flex-wrap: wrap; }
+    .inline-list span { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; color: var(--muted); }
+    .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); margin-top: 20px; }
+    .step { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(12,24,44,0.85); }
+    footer { text-align: center; padding: 40px 16px; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 720px) { header { flex-direction: column; gap: 12px; } nav { justify-content: center; } }
+    .highlight-email { color: #7ef9ff; font-weight: 700; background: rgba(11,211,255,0.12); padding: 6px 10px; border-radius: 8px; box-shadow: 0 0 10px rgba(11,211,255,0.35); }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="twinkle" aria-hidden="true"></div>
+  <div class="shooting" aria-hidden="true"></div>
+
+  <header>
+    <div style="font-weight:700; letter-spacing:0.6px;">Kusay Tomeh — Automation</div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#tech">Technologies</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#workflow">Workflow</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section hero" id="home">
+      <div>
+        <div class="eyebrow">Automation & Digitalization</div>
+        <h1 style="font-size: clamp(32px, 4vw, 48px); margin-top: 8px;">Modernize Your Process</h1>
+        <h3 style="color: var(--primary); font-weight: 600; margin-top: 8px;">Innovate. Automate. Accelerate.</h3>
+        <p class="lead">High-performance automation and digitalization solutions designed with precision, stability, and modern engineering expertise.</p>
+        <div class="chips">
+          <div class="chip">Industry 4.0</div><div class="chip">Robotics</div><div class="chip">IIoT</div>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;">
+          <a class="btn" href="#about">Learn More</a>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="lead">Visual space intentionally empty (no images). Drop a hero background later if you like.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="eyebrow">About</div>
+      <h2>About Kusay Tomeh</h2>
+      <p class="lead">Kusay Tomeh is a highly skilled Automation and Software Engineer specializing in industrial control systems, robotics integration, CNC automation, IIoT connectivity, and embedded engineering. With more than a decade of engineering experience, he creates clean, stable, and future-ready automation systems tailored for real industrial environments.</p>
+      <p class="lead" style="margin-top:14px;">Reach out directly at <a class="highlight-email" href="mailto:kusay.tomah@gmail.com">kusay.tomah@gmail.com</a></p>
+      <div class="grid" style="margin-top:24px;">
+        <div class="card">
+          <h3>Professional Strengths</h3>
+          <div class="inline-list">
+            <span>Industrial Automation</span><span>Robotics Integration</span><span>CNC Machine Control</span><span>IIoT Connectivity</span><span>Embedded Systems</span><span>SCADA/HMI Development</span><span>Predictive Maintenance</span><span>System Modernization</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Engineering Values</h3>
+          <div class="inline-list">
+            <span>Precision</span><span>Reliability</span><span>Efficiency</span><span>Innovation</span><span>Clear Documentation</span><span>Long-Term Maintainability</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="eyebrow">Services</div>
+      <h2>Automation Services</h2>
+      <div class="grid">
+        <div class="card"><h3>Smart Factory Automation</h3><p class="lead">Modernizing production lines for Industry 4.0.</p></div>
+        <div class="card"><h3>CNC Machine Automation</h3><p class="lead">Machine tuning, calibration, and control logic.</p></div>
+        <div class="card"><h3>Robotics Integration</h3><p class="lead">Programming and deploying industrial & collaborative robots.</p></div>
+        <div class="card"><h3>IIoT & Data Systems</h3><p class="lead">Machine connectivity, dashboards, predictive maintenance.</p></div>
+        <div class="card"><h3>Embedded System Development</h3><p class="lead">Firmware, sensors, microcontrollers, prototype electronics.</p></div>
+        <div class="card"><h3>System Modernization</h3><p class="lead">Replacing outdated PLCs, wiring, and SCADA with modern interfaces and hardware.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="tech">
+      <div class="eyebrow">Technologies</div>
+      <h2>Trusted Platforms & Tools</h2>
+      <div class="grid">
+        <div class="card"><h3>PLC Platforms</h3><p class="lead">Siemens · Beckhoff · Codesys · Omron</p></div>
+        <div class="card"><h3>Robotics Systems</h3><p class="lead">KUKA · ABB · FANUC · Universal Robots</p></div>
+        <div class="card"><h3>Communication Protocols</h3><p class="lead">OPC UA · Modbus TCP · MQTT · EtherCAT · Profinet</p></div>
+        <div class="card"><h3>Software</h3><p class="lead">Python · C/C++ · MATLAB · Git · Linux</p></div>
+        <div class="card"><h3>Tools</h3><p class="lead">EPLAN · Simulink · SCADA/HMI Panels</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Selected Projects</h2>
+      <div class="grid">
+        <div class="card"><h3>Smart Factory Upgrade</h3><p class="lead">Automation of multiple machines, reduced downtime, better workflow efficiency.</p></div>
+        <div class="card"><h3>CNC Optimization Project</h3><p class="lead">Calibration, G-code optimization, toolpath improvements.</p></div>
+        <div class="card"><h3>Robotic Assembly Cell</h3><p class="lead">Integrating robotic arm for automated assembly with safety environment.</p></div>
+        <div class="card"><h3>IIoT Data Dashboard</h3><p class="lead">Real-time machine analysis and predictive maintenance.</p></div>
+        <div class="card"><h3>Embedded Prototype Development</h3><p class="lead">Small-scale device built for laboratory testing.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="eyebrow">Workflow</div>
+      <h2>How We Deliver</h2>
+      <div class="steps">
+        <div class="step"><strong>1) Consultation & Requirements</strong><div class="tag">Understanding the problem, collecting data, analyzing needs.</div></div>
+        <div class="step"><strong>2) Prototype / Concept Development</strong><div class="tag">Testing ideas, making early-stage models.</div></div>
+        <div class="step"><strong>3) Engineering & Implementation</strong><div class="tag">PLC programming, robotics, IIoT systems, embedded work.</div></div>
+        <div class="step"><strong>4) Testing & Optimization</strong><div class="tag">Fine-tuning, safety checks, performance improvements.</div></div>
+        <div class="step"><strong>5) Deployment & Support</strong><div class="tag">Final handover, documentation, long-term maintenance.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 Kusay Tomeh — Automation & Digitalization</footer>
+
+  <script>
+    const sections = Array.from(document.querySelectorAll('section'));
+    const navLinks = Array.from(document.querySelectorAll('#nav a'));
+    function setActive() {
+      const scrollY = window.scrollY + 120;
+      let current = '';
+      for (const sec of sections) {
+        if (scrollY >= sec.offsetTop && scrollY < sec.offsetTop + sec.offsetHeight) { current = sec.id; break; }
+      }
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current));
+    }
+    document.addEventListener('scroll', setActive, { passive: true });
+    window.addEventListener('load', setActive);
+  </script>
+</body>
+</html>
